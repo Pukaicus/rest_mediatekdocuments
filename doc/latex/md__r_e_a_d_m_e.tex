@@ -1,0 +1,84 @@
+\chapter{README }
+\hypertarget{md__r_e_a_d_m_e}{}\label{md__r_e_a_d_m_e}\index{README@{README}}
+\doxysection*{Présentation de l\textquotesingle{}API}
+
+Cette API, écrite en PHP, est basée sur la structure de l\textquotesingle{}API présentée dans le dépôt suivant :\+~\newline
+ \href{https://github.com/CNED-SLAM/rest_chocolatein}{\texttt{https:\+/\+/\+github.\+com/\+\+CNED-\/\+SLAM/\+rest\+\_\+chocolatein}}~\newline
+ Le readme de ce dépôt présente la structure de la base de l\textquotesingle{}API (rôle de chaque fichier) et comment l\textquotesingle{}exploiter.~\newline
+ Les ajouts faits dans cette API ne concernent que les fichiers \textquotesingle{}.env\textquotesingle{} (qui contient les données sensibles d\textquotesingle{}authentification et d\textquotesingle{}accès à la BDD) et \textquotesingle{}My\+Access\+BDD.\+php\textquotesingle{} (dans lequel de nouvelles fonctions ont été ajoutées pour répondre aux demandes de l\textquotesingle{}application).~\newline
+ Cette API permet d\textquotesingle{}exécuter des requêtes SQL sur la BDD Mediatek86 créée avec le SGBDR My\+SQL.~\newline
+ Elle est accessible via une authentification "{}basique"{} (avec login="{}admin"{}, pwd="{}adminpwd"{}).~\newline
+ Sa vocation actuelle est de répondre aux demandes de l\textquotesingle{}application Media\+Tek\+Documents, mise en ligne sur le dépôt :\+~\newline
+ \href{https://github.com/CNED-SLAM/MediaTekDocuments}{\texttt{https:\+/\+/\+github.\+com/\+\+CNED-\/\+SLAM/\+\+Media\+Tek\+Documents}}
+
+\doxysection*{Installation de l\textquotesingle{}API en local}
+
+Pour tester l\textquotesingle{}API REST en local, voici le mode opératoire (similaire à celui donné dans le dépôt d\textquotesingle{}API de base) :\+ 
+\begin{DoxyItemize}
+\item Installer les outils nécessaires (Wamp\+Server ou équivalent, Net\+Beans ou équivalent pour gérer l\textquotesingle{}API dans un IDE, Postman pour les tests). 
+\item Télécharger le zip du code de l\textquotesingle{}API et le dézipper dans le dossier www de wampserver (renommer le dossier en "{}rest\+\_\+mediatekdocuments"{}, donc en enlevant "{}\+\_\+master"{}). 
+\item Si \textquotesingle{}Composer\textquotesingle{} n\textquotesingle{}est pas installé, le télécharger avec ce lien et l\textquotesingle{}insstaller :\+ \href{https://getcomposer.org/Composer-Setup.exe}{\texttt{https:\+/\+/\+getcomposer.\+org/\+\+Composer-\/\+Setup.\+exe}}  
+\item Dans une fenêtre de commandes ouverte en mode admin, aller dans le dossier de l\textquotesingle{}API et taper \textquotesingle{}composer install\textquotesingle{} puis valider pour recréer le vendor. 
+\item Récupérer le script metiak86.\+sql en racine du projet puis, avec php\+My\+Admin, créer la BDD mediatek86 et, dans cette BDD, exécuter le script pour remplir la BDD. 
+\item Ouvrir l\textquotesingle{}API dans Net\+Beans pour pouvoir analyser le code et le faire évoluer suivant les besoins. 
+\item Pour tester l\textquotesingle{}API avec Postman, ne pas oublier de configurer l\textquotesingle{}authentification (onglet "{}\+Authorization"{}, Type "{}\+Basic Auth"{}, Username "{}admin"{}, Password "{}adminpwd"{}. 
+\end{DoxyItemize}\doxysection*{Exploitation de l\textquotesingle{}API}
+
+Adresse de l\textquotesingle{}API (en local) :\+ \href{http://localhost/rest_mediatekdocuments/}{\texttt{http:\+/\+/\+localhost/\+rest\+\_\+mediatekdocuments/\+}} ~\newline
+ Voici les différentes possibilités de sollicitation de l\textquotesingle{}API, afin d\textquotesingle{}agir sur la BDD, en ajoutant des informations directement dans l\textquotesingle{}URL (visible) et éventuellement dans le body (invisible) suivant les besoins :\+ \doxysubsection*{Récupérer un contenu (select)}
+
+Méthode HTTP :\+ {\bfseries{GET}}~\newline
+ \href{http://localhost/rest_mediatekdocuments/table/champs}{\texttt{http:\+/\+/\+localhost/\+rest\+\_\+mediatekdocuments/\+table/\+champs}} (champs optionnel) 
+\begin{DoxyItemize}
+\item \textquotesingle{}table\textquotesingle{} doit être remplacé par un nom de table (caractères acceptés :\+ alphanumériques et \textquotesingle{}\+\_\+\textquotesingle{}) 
+\item \textquotesingle{}champs\textquotesingle{} (optionnel) doit être remplacé par la liste des champs (nom/\+valeur) qui serviront à la recherche (au format json) 
+\end{DoxyItemize}
+
+\doxysubsection*{Insérer (insert)}
+
+Méthode HTTP :\+ {\bfseries{POST}}~\newline
+ \href{http://localhost/rest_mediatekdocuments/table}{\texttt{http:\+/\+/\+localhost/\+rest\+\_\+mediatekdocuments/\+table}} ~\newline
+ \textquotesingle{}table\textquotesingle{} doit être remplacé par un nom de table (caractères acceptés :\+ alphanumériques et \textquotesingle{}\+\_\+\textquotesingle{})~\newline
+ Dans le body (Dans Postman, onglet \textquotesingle{}Body\textquotesingle{}, cocher \textquotesingle{}x-\/www-\/form-\/urlencoded\textquotesingle{}), ajouter :\+~\newline
+ 
+\begin{DoxyItemize}
+\item Key :\+ \textquotesingle{}champs\textquotesingle{} 
+\item Value :\+ liste des champs (nom/\+valeur) qui serviront à l\textquotesingle{}insertion (au format json) 
+\end{DoxyItemize}
+
+\doxysubsection*{Modifier (update)}
+
+Méthode HTTP :\+ {\bfseries{PUT}}~\newline
+ \href{http://localhost/rest_mediatekdocuments/table/id}{\texttt{http:\+/\+/\+localhost/\+rest\+\_\+mediatekdocuments/\+table/\+id}} (id optionnel)~\newline
+ 
+\begin{DoxyItemize}
+\item \textquotesingle{}table\textquotesingle{} doit être remplacé par un nom de table (caractères acceptés :\+ alphanumériques et \textquotesingle{}\+\_\+\textquotesingle{}) 
+\item \textquotesingle{}id\textquotesingle{} (optionnel) doit être remplacé par l\textquotesingle{}identifiant de la ligne à modifier (caractères acceptés :\+ alphanumériques) 
+\end{DoxyItemize}Dans le body (Dans Postman, onglet \textquotesingle{}Body\textquotesingle{}, cocher \textquotesingle{}x-\/www-\/form-\/urlencoded\textquotesingle{}), ajouter :\+~\newline
+ 
+\begin{DoxyItemize}
+\item Key :\+ \textquotesingle{}champs\textquotesingle{} 
+\item Value :\+ liste des champs (nom/\+valeur) qui serviront à la modification (au format json) 
+\end{DoxyItemize}
+
+\doxysubsection*{Supprimer (delete)}
+
+Méthode HTTP :\+ {\bfseries{DELETE}}~\newline
+ \href{http://localhost/rest_mediatekdocuments/table/champs}{\texttt{http:\+/\+/\+localhost/\+rest\+\_\+mediatekdocuments/\+table/\+champs}} (champs optionnel)~\newline
+ 
+\begin{DoxyItemize}
+\item \textquotesingle{}table\textquotesingle{} doit être remplacé par un nom de table (caractères acceptés :\+ alphanumériques et \textquotesingle{}\+\_\+\textquotesingle{}) 
+\item \textquotesingle{}champs\textquotesingle{} (optionnel) doit être remplacé par la liste des champs (nom/\+valeur) qui serviront déterminer les lignes à supprimer (au format json 
+\end{DoxyItemize}
+
+\doxysection*{Les fonctionnalités ajoutées}
+
+Dans My\+Access\+BDD, plusieurs fonctions ont été ajoutées pour répondre aux demandes actuelles de l\textquotesingle{}application C\# Media\+Tek\+Documents :\+~\newline
+ 
+\begin{DoxyItemize}
+\item {\bfseries{select\+Table\+Simple :\+ }}récupère les lignes des tables simples (genre, public, rayon, etat) contenant juste \textquotesingle{}id\textquotesingle{} et \textquotesingle{}libelle\textquotesingle{}, dans l\textquotesingle{}ordre alphabétique sur \textquotesingle{}libelle\textquotesingle{}. Cette fonction est appelée pour remplir les combos correspondants. 
+\item {\bfseries{select\+All\+Livres :\+ }}récupère la liste des livres avec les informations correspondantes (d\textquotesingle{}où nécessité de jointures). 
+\item {\bfseries{select\+All\+Dvd :\+ }}même chose pour les dvd. 
+\item {\bfseries{select\+All\+Revues :\+ }}même chose pour les revues. 
+\item {\bfseries{select\+Exemplaires\+Revue :\+ }}récupère les exemplaires d\textquotesingle{}une revue dont l\textquotesingle{}id sera donné. 
+\end{DoxyItemize}
